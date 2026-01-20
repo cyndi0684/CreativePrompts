@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Prompts</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+* {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+}
+
+body {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  color: #111;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.container { 
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.title {
+  font-size: clamp(28px, 8vw, 40px);
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  color: #3b2e5a;
+  font-weight: 700;
+  word-wrap: break-word;
+}
+
+.word {
+  font-size: clamp(24px, 7vw, 44px);
+  margin: 16px 0;
+  color: #3b2e5a;
+  min-height: 50px;
+  word-wrap: break-word;
+  line-height: 1.3;
+}
+
+button {
+  margin-top: 35px;
+  padding: 18px 32px;
+  font-size: clamp(16px, 5vw, 18px);
+  background: #3b2e5a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.1s ease;
+  min-height: 44px;
+  min-width: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+button:hover {
+  background: #2a1f47;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+  
+  .container {
+    padding: 16px;
+  }
+  
+  .title {
+    margin-bottom: 20px;
+  }
+  
+  .word {
+    margin: 12px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="title">Creative Prompts</div>
+  <div class="word" id="word1"></div>
+  <div class="word" id="word2"></div>
+  <div class="word" id="word3"></div>
+  <button onclick="generate()">Try Again</button>
+</div>
+
+<script>
+var list1 = [
+  "A mysterious",
+  "An ancient",
+  "A forgotten",
+  "A hidden",
+  "A magical",
+  "A cursed",
+  "A sacred",
+  "An enchanted",
+  "A legendary",
+  "A mythical",
+  "A shadowy",
+  "A glowing",
+  "A silent",
+  "A thundering",
+  "A whispering"
+];
+
+var list2 = [
+  "library filled with impossible stories",
+  "temple from another dimension",
+  "garden where time stands still",
+  "creature with wings of starlight",
+  "door that leads to memories",
+  "song that changes reality",
+  "artifact with untold power",
+  "city hidden beneath the clouds",
+  "mirror that shows your future",
+  "forest where nothing ages",
+  "tower reaching toward eternity",
+  "book written in unknown languages",
+  "key that unlocks destiny",
+  "painting that comes alive",
+  "melody from a distant world"
+];
+
+function randomItem(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function generate() {
+  var a = randomItem(list1);
+  var b = randomItem(list1);
+  while (b === a) b = randomItem(list1);
+  var e = randomItem(list2);
+
+  document.getElementById("word1").textContent = a;
+  document.getElementById("word2").textContent = b;
+  document.getElementById("word3").textContent = e;
+}
+
+generate();
+</script>
+
+</body>
+</html>
